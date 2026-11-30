@@ -277,11 +277,17 @@ The package ships a [Laravel Boost](https://github.com/laravel/boost) guideline 
 
 ## Translations
 
-English and Dutch. To change the texts:
+Every text is in `lang/<locale>/edge.php`: English is the default, Dutch comes with it. The package
+follows the application's locale (`app()->getLocale()`), so a panel in Dutch shows Dutch.
+
+To change a text, or to add a language, publish the files and edit or copy them:
 
 ```bash
 php artisan vendor:publish --tag=brewless-filament-translations
+# lang/vendor/brewless-filament/en/edge.php, nl/edge.php; add de/edge.php for German
 ```
+
+A test keeps English and Dutch at the same keys.
 
 ## Development
 

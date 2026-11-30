@@ -3,6 +3,10 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0 a
 minor version may change the public API.
 
+## 0.3.1 (2026-11-30)
+
+- A test keeps the English and Dutch texts at the same keys and checks that the code asks only for texts the lang files have. The README says how to change a text or add a language.
+
 ## 0.3.0 (2026-11-30)
 
 - **Public pages without a session.** Filament 5 puts its notification mailbox on every route, so every public page of an application with Filament started a session and answered with a cookie, and the edge kept none of them. The package now leaves the mailbox out for a GET or HEAD from a visitor without a session, outside every panel and outside Livewire (`Brewless\Filament\Http\NotificationMailboxOnlyWhereNeeded`, bound in place of Filament's middleware). Off with `brewless-filament.public_pages_without_session => false`. Found on the demo application.
