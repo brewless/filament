@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0 a
 minor version may change the public API.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-11-30)
 
 - First version, for Filament 5. `BrewlessEdgePlugin` with `autoPublish()`,
   `statusWidget()` and `redirectsResource()`. A model with `HasEdgeUrls` is

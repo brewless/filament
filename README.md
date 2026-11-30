@@ -11,12 +11,6 @@ It uses `Edge` from [brewless/laravel](https://github.com/brewless/laravel).
 Brewless fetches each page from your application and keeps it at bunny.net,
 so a visitor gets it without waking the container.
 
-> **Before release:** `composer.json` has a `path` repository that points to
-> a local checkout of brewless/laravel, because brewless/laravel 1.14 (with
-> `Edge::status()`) is not tagged yet. Remove that repository once 1.14 is
-> on Packagist. Until then, `composer install` only works on the machine
-> that has the checkout, and the GitHub Actions run fails.
-
 ## Requirements
 
 - PHP 8.3 or newer
