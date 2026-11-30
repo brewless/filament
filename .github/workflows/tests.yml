@@ -1,0 +1,53 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# The actions are taken by commit, not by tag: a tag can be moved to other code,
+# a commit cannot. To update one, change the commit and the version behind it together.
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.3', laravel: '12.*' }
+          - { php: '8.3', laravel: '13.*' }
+          - { php: '8.4', laravel: '12.*' }
+          - { php: '8.4', laravel: '13.*' }
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The token is not left in .git: nothing after the checkout needs it.
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, intl
+          coverage: none
+      - run: composer update --with "illuminate/support:${{ matrix.laravel }}" --no-interaction --prefer-dist --no-progress
+      - run: vendor/bin/pest
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The token is not left in .git: nothing after the checkout needs it.
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: intl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      # Pint formats the Blade views through Prettier (Pint/laravel_blade); Node comes with the runner.
+      - run: npm ci --no-audit --no-fund
+      - run: vendor/bin/pint --test

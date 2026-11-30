@@ -1,0 +1,65 @@
+{
+    "name": "brewless/filament",
+    "description": "Publish Filament records to the Brewless edge when they are saved, with actions, a status widget and a redirects resource.",
+    "keywords": ["brewless", "laravel", "filament", "edge", "serverless"],
+    "homepage": "https://brewless.eu",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Coding Agency",
+            "homepage": "https://coding.agency"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "brewless/laravel": "^1.14",
+        "filament/filament": "^5.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.30",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "pestphp/pest": "^4.0 || ^5.0",
+        "pestphp/pest-plugin-livewire": "^4.0 || ^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Brewless\\Filament\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Brewless\\Filament\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Brewless\\Filament\\BrewlessFilamentServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "//": "FOR LOCAL DEVELOPMENT ONLY. Remove this repository before releasing brewless/filament: brewless/laravel 1.14 is not tagged yet, so it comes from a local checkout of its branch feature/edge-status.",
+            "type": "path",
+            "url": "/private/tmp/claude-501/-Users-jaspur--claude-spares-spare-ay22NK/ea173f24-0f5e-4557-8d4d-4b07531b2a45/scratchpad/bl-laravel-status",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "brewless/laravel": "1.14.0"
+                }
+            }
+        }
+    ]
+}

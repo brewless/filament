@@ -1,0 +1,9 @@
+{
+    "private": true,
+    "description": "Only for formatting the Blade views with Pint (Pint/laravel_blade).",
+    "devDependencies": {
+        "prettier": "^3.10.1",
+        "prettier-plugin-blade": "^3.3.3",
+        "prettier-plugin-tailwindcss": "^0.8.1"
+    }
+}
