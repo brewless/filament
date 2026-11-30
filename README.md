@@ -254,6 +254,10 @@ Edge::fake()->withStatus(['publish' => true, 'redirects' => 3, 'recent' => []]);
 Without `Edge::fake()` and without `BREWLESS_EDGE_KEY` nothing is sent
 either, so existing tests keep working.
 
+## For AI agents
+
+The package ships a [Laravel Boost](https://github.com/laravel/boost) guideline and a `brewless-filament` skill in `resources/boost/`. Run `php artisan boost:install` (or `boost:update`) in your application and your coding agent gets them, next to the ones of brewless/laravel.
+
 ## Translations
 
 English and Dutch. To change the texts:
