@@ -52,6 +52,23 @@ BrewlessEdgePlugin::make()
     ->redirectsResource(false);  // the redirects resource (needs a migration, see below)
 ```
 
+## Public pages stay at the edge
+
+Filament 5 puts its notification mailbox on every route of an application, not only on the panel's,
+and on every page that starts a session with a CSRF token and a mailbox address. A public page then
+answers with a session cookie, and the edge keeps no page with a cookie: with Filament installed, no
+public page would come from the edge.
+
+This package therefore leaves the mailbox out where no notification can be waiting: a `GET` or `HEAD`
+from a visitor without a session cookie, on a route outside every Filament panel, that is not a
+Livewire request. Panel pages, form posts, Livewire requests and visitors who already have a session
+get Filament's middleware as before. To turn it off:
+
+```php
+// config/brewless-filament.php, or config(['brewless-filament.public_pages_without_session' => false])
+'public_pages_without_session' => false,
+```
+
 ## Say which pages a record shows on
 
 A model takes part by implementing `Brewless\Filament\Contracts\HasEdgeUrls`.

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Brewless\Filament;
 
 use Brewless\Filament\AutoPublish\AutoPublisher;
+use Brewless\Filament\Http\NotificationMailboxOnlyWhereNeeded;
 use Brewless\Filament\Redirects\SyncRedirectsCommand;
 use Filament\Actions\Action;
 use Filament\Actions\Events\ActionCalled;
 use Filament\Actions\Events\ActionCalling;
+use Filament\Notifications\Http\Middleware\InitializeNotificationMailbox;
 use Filament\Resources\Events\RecordCreated;
 use Filament\Resources\Events\RecordUpdated;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -23,6 +25,12 @@ final class BrewlessFilamentServiceProvider extends ServiceProvider
     {
         // One per request: what it remembers from before a change is never carried into the next one.
         $this->app->scoped(AutoPublisher::class);
+
+        // Filament's notification mailbox only where a notification can be waiting, so public pages
+        // keep no session and can come from the edge (see NotificationMailboxOnlyWhereNeeded).
+        if (class_exists(InitializeNotificationMailbox::class) && config('brewless-filament.public_pages_without_session', true) !== false) {
+            $this->app->bind(InitializeNotificationMailbox::class, NotificationMailboxOnlyWhereNeeded::class);
+        }
     }
 
     public function boot(Dispatcher $events): void
